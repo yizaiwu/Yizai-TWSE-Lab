@@ -15,7 +15,7 @@
 
 ```
 Yizai-TWSE-Lab/
-├── README.zh-TW.md                 # 專案介紹、安裝設定、情境總覽
+├── README.md                       # 專案介紹、安裝設定、情境總覽
 ├── CLAUDE.md                       # 專案品質標準（本文件）
 ├── server.json                     # MCP Server 註冊設定
 ├── skills/twse-lab/
