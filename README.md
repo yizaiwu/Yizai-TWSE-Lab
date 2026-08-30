@@ -42,7 +42,7 @@
 | 資料來源 | FinLab 平台 API（需 Token） | TWSEMCPServer（免費開源） |
 | 使用方式 | 需撰寫 Python 程式碼 | 自然語言對話，免寫程式 |
 | 工具數量 | 6 個 MCP 工具 | **160+ 個 MCP 工具** |
-| 涵蓋範圍 | 多國市場（TW/US/KR/JP/HK） | 台灣市場（TWSE + TPEx + TAIFEX） |
+| 涵蓋範圍 | 台股和美股 | 台灣市場（TWSE + TPEx + TAIFEX） |
 | 安裝門檻 | 需安裝 uv + FinLab + API Token | 只需設定 MCP Server |
 
 ## 安裝
