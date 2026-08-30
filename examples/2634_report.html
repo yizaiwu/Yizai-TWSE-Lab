@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漢翔 (2634) 分析報告</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --text-color: #333;
+            --section-bg: #fff;
+            --border-color: #bdc3c7;
+            --th-bg: #ecf0f1;
+            --tr-even-bg: #f9f9f9;
+            --blockquote-color: #7f8c8d;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a2e;
+            --text-color: #e1e1e6;
+            --section-bg: #16213e;
+            --border-color: #444;
+            --th-bg: #0f3460;
+            --tr-even-bg: #1a1a2e;
+            --blockquote-color: #a0a0a0;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 20px auto; 
+            max-width: 800px;
+            padding: 0 15px;
+            line-height: 1.6; 
+            color: var(--text-color); 
+            background-color: var(--bg-color); 
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .controls button {
+            padding: 8px 12px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background-color: var(--section-bg);
+            color: var(--text-color);
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .controls button:hover {
+            opacity: 0.8;
+        }
+
+        h1 { color: #3498db; border-bottom: 2px solid #3498db; padding-bottom: 10px; text-align: center; }
+        h2 { color: #2980b9; margin-top: 20px; }
+        h3 { color: #34495e; }
+        
+        [data-theme="dark"] h1 { color: #4da8da; border-bottom-color: #4da8da; }
+        [data-theme="dark"] h2 { color: #4da8da; }
+        [data-theme="dark"] h3 { color: #8bb1c9; }
+
+        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); background-color: var(--section-bg); }
+        th, td { border: 1px solid var(--border-color); padding: 12px; text-align: left; }
+        th { background-color: var(--th-bg); font-weight: bold; color: inherit; }
+        tr:nth-child(even) { background-color: var(--tr-even-bg); }
+        .report-section { margin-bottom: 40px; padding: 30px; background-color: var(--section-bg); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .fail { color: #e74c3c; font-weight: bold; }
+        .pass { color: #27ae60; font-weight: bold; }
+        .score { font-size: 1.1em; font-weight: bold; color: #3498db; }
+        
+        [data-theme="dark"] .fail { color: #ff6b6b; }
+        [data-theme="dark"] .pass { color: #2ecc71; }
+        [data-theme="dark"] .score { color: #4da8da; }
+
+        .rating { font-size: 1.1em; font-weight: bold; }
+        blockquote { border-left: 4px solid #3498db; margin: 0; padding-left: 15px; color: var(--blockquote-color); font-style: italic; }
+        .footer { text-align: center; padding: 20px; font-size: 0.9em; color: var(--blockquote-color); }
+        .developer-decl { text-align: center; margin-top: 20px; font-weight: bold; font-size: 1.1em; color: #e74c3c; }
+        ul.trends-list { padding-left: 20px; }
+        .trends-list li { margin-bottom: 5px; }
+        .highlight { color: #e74c3c; font-weight: bold; }
+        .highlight-blue { color: #3498db; font-weight: bold; }
+        [data-theme="dark"] .highlight { color: #ff6b6b; }
+        [data-theme="dark"] .highlight-blue { color: #4da8da; }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button onclick="changeFontSize(1)">A+</button>
+        <button onclick="changeFontSize(-1)">A-</button>
+        <button onclick="toggleTheme()">切換明暗主題</button>
+    </div>
+
+    <h1>漢翔 (2634) 綜合分析報告</h1>
+    
+    <div class="report-section">
+        <h2>📊 一、巴菲特價值投資指標</h2>
+        
+        <table>
+            <tr>
+                <th width="30%">項目</th>
+                <th>結果</th>
+            </tr>
+            <tr>
+                <td><strong>綜合評分</strong></td>
+                <td><span class="score">1.0 / 6.0 分</span></td>
+            </tr>
+            <tr>
+                <td><strong>評級</strong></td>
+                <td><span class="rating" style="color: #3498db;">D (不符合價值投資標準)</span></td>
+            </tr>
+        </table>
+
+        <h3>六大指標明細</h3>
+        <table>
+            <tr>
+                <th width="20%">指標</th>
+                <th width="15%">得分</th>
+                <th width="15%">結果</th>
+                <th>說明</th>
+            </tr>
+            <tr>
+                <td>EPS 穩定成長</td>
+                <td>0.0 / 1.0</td>
+                <td class="fail">× FAIL</td>
+                <td>10 年中有 4 年衰退，波動劇烈</td>
+            </tr>
+            <tr>
+                <td>自由現金流</td>
+                <td>0.0 / 1.0</td>
+                <td class="fail">× FAIL</td>
+                <td>10 年有 8 年 FCF <span class="highlight-blue">為負</span>，近年負值擴大</td>
+            </tr>
+            <tr>
+                <td>ROIC</td>
+                <td>0.0 / 1.0</td>
+                <td class="fail">× FAIL</td>
+                <td>10 年有 7 年 ROIC &lt; 10%</td>
+            </tr>
+            <tr>
+                <td>負債比</td>
+                <td>0.0 / 1.0</td>
+                <td class="fail">× FAIL</td>
+                <td>2026 年負債比 <span class="highlight-blue">63.19%</span>，長期高於 60%</td>
+            </tr>
+            <tr>
+                <td>淨利率</td>
+                <td>0.0 / 1.0</td>
+                <td class="fail">× FAIL</td>
+                <td>平均僅 <span class="highlight-blue">5.05%</span>，遠低於 10% 門檻</td>
+            </tr>
+            <tr>
+                <td>連續配息</td>
+                <td>1.0 / 1.0</td>
+                <td class="pass">✓ PASS</td>
+                <td>2016~2025 每年皆配息</td>
+            </tr>
+        </table>
+
+        <h3 style="color: #3498db; margin-top: 30px;">關鍵數據趨勢</h3>
+        <ul class="trends-list">
+            <li><span class="highlight-blue">EPS</span>：2020 年僅 0.42 元（疫情衝擊），2025 年降至 0.78 元</li>
+            <li><span class="highlight-blue">自由現金流</span>：2023~2025 年連續三年超過 -150 億</li>
+            <li><span class="highlight-blue">負債比</span>：長期維持 60~68%，財務槓桿偏高</li>
+        </ul>
+    </div>
+    
+    <div class="report-section">
+        <h2>🚀 二、籌碼強度 × 月營收動能</h2>
+        
+        <table>
+            <tr>
+                <th width="30%">項目</th>
+                <th>結果</th>
+            </tr>
+            <tr>
+                <td><strong>綜合評分</strong></td>
+                <td><span class="score">8 / 100 分</span></td>
+            </tr>
+            <tr>
+                <td><strong>評級</strong></td>
+                <td><span class="rating fail">🔴 D (缺乏動能)</span></td>
+            </tr>
+        </table>
+
+        <h3>五因子明細</h3>
+        <table>
+            <tr>
+                <th width="20%">因子</th>
+                <th width="15%">得分</th>
+                <th width="25%">原始數值</th>
+                <th>說明</th>
+            </tr>
+            <tr>
+                <td>投信籌碼強度</td>
+                <td>0 / 25</td>
+                <td>-0.17%</td>
+                <td>投信 20 日賣超</td>
+            </tr>
+            <tr>
+                <td>投信累計買超量</td>
+                <td>0 / 15</td>
+                <td>-44 張</td>
+                <td>10 日累計賣超</td>
+            </tr>
+            <tr>
+                <td>月營收 YoY</td>
+                <td>8 / 20</td>
+                <td>+20.0%</td>
+                <td>2026-08 營收年增 20%</td>
+            </tr>
+            <tr>
+                <td>營收創 12 月新高</td>
+                <td>0 / 25</td>
+                <td>86.6%</td>
+                <td>距新高仍有 13.4% 差距</td>
+            </tr>
+            <tr>
+                <td>外資動向</td>
+                <td>0 / 15</td>
+                <td>-9,185 張</td>
+                <td>外資大賣，投信未買超</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="report-section">
+        <h2>📋 綜合評語</h2>
+        
+        <table>
+            <tr>
+                <th width="20%">面向</th>
+                <th>評估</th>
+            </tr>
+            <tr>
+                <td><strong>價值投資</strong></td>
+                <td><span class="fail">× 不符合巴菲特價值投資標準，財務結構薄弱</span></td>
+            </tr>
+            <tr>
+                <td><strong>動能指標</strong></td>
+                <td><span class="fail">× 法人籌碼渙散，缺乏上漲動能</span></td>
+            </tr>
+            <tr>
+                <td><strong>唯一亮點</strong></td>
+                <td><span class="pass">✓ 營收年增 20%、連續 10 年配息</span></td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 20px; line-height: 1.8;">
+            <strong><span class="highlight-blue">總結</span></strong>：漢翔(2634) 屬於<span class="highlight-blue">國防航太事業</span>，具有政策性任務性質，財務結構與獲利穩定性較不適合價值投資與動能策略。雖近期營收有成長趨勢，但法人籌碼持續流出，短期缺乏上漲動能。
+        </p>
+    </div>
+
+    <div class="footer">
+        <p><em>⚠️免責聲明：本評分僅供投資研究參考，不構成投資建議。投資有風險，請審慎評估。</em></p>
+        <div class="developer-decl">Made with ❤️ by 乙仔</div>
+    </div>
+
+    <script>
+        // 字體大小控制
+        let currentFontSize = 16;
+        function changeFontSize(step) {
+            currentFontSize += step * 2;
+            if (currentFontSize < 12) currentFontSize = 12;
+            if (currentFontSize > 32) currentFontSize = 32;
+            document.body.style.fontSize = currentFontSize + 'px';
+        }
+
+        // 明暗主題控制
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.getAttribute('data-theme') === 'light') {
+                html.setAttribute('data-theme', 'dark');
+            } else {
+                html.setAttribute('data-theme', 'light');
+            }
+        }
+    </script>
+</body>
+</html>

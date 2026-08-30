@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{stock_id}} {{stock_name}} - 投資分析報告</title>
+<style>
+:root {
+  --bg-color: #f4f6fa;
+  --text-color: #2c3e50;
+  --card-bg: #fff;
+  --card-shadow: 0 1px 4px rgba(0,0,0,.06);
+  --header-bg: linear-gradient(135deg,#1a2a4a,#2c5aa0);
+  --th-bg: #eef2f8;
+  --td-border: #eef0f4;
+  --tr-hover: #f8fafd;
+  --warn-bg: #fff7e6;
+  --warn-border: #f0a020;
+  --label-color: #7f8c8d;
+  --note-color: #95a5a6;
+  --up-color: #d64541;
+  --down-color: #26a65b;
+  --base-font-size: 16px;
+}
+body.dark-mode {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --card-shadow: 0 1px 4px rgba(0,0,0,.5);
+  --header-bg: linear-gradient(135deg,#0f192d,#1a365d);
+  --th-bg: #2a2a2a;
+  --td-border: #333;
+  --tr-hover: #252525;
+  --warn-bg: #332a10;
+  --warn-border: #d48806;
+  --label-color: #aaa;
+  --note-color: #888;
+  --up-color: #ff6b6b;
+  --down-color: #4cd137;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { font-size: var(--base-font-size); }
+body { font-family:"Microsoft JhengHei","PingFang TC","Segoe UI",sans-serif; background:var(--bg-color); color:var(--text-color); line-height:1.65; transition: background 0.3s, color 0.3s; }
+.wrap { max-width:980px; margin:0 auto; padding:24px 16px 60px; position:relative; }
+header { background:var(--header-bg); color:#fff; border-radius:14px; padding:28px 30px; margin-bottom:20px; position:relative; }
+header h1 { font-size:1.5rem; margin-bottom:6px; padding-right:120px; }
+header .sub { color:#cfe0ff; font-size:0.875rem; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:20px; }
+.kpi { background:var(--card-bg); border-radius:12px; padding:16px 18px; box-shadow:var(--card-shadow); transition: background 0.3s; }
+.kpi .label { font-size:0.75rem; color:var(--label-color); }
+.kpi .value { font-size:1.5rem; font-weight:700; margin-top:2px; }
+.kpi .note { font-size:0.6875rem; color:var(--note-color); }
+.up { color:var(--up-color) !important; }
+.down { color:var(--down-color) !important; }
+.card { background:var(--card-bg); border-radius:12px; padding:22px 24px; margin-bottom:18px; box-shadow:var(--card-shadow); transition: background 0.3s; }
+.card h2 { font-size:1.125rem; margin-bottom:14px; color:var(--text-color); border-left:4px solid #2c5aa0; padding-left:10px; }
+.card h3 { font-size:0.875rem; margin:14px 0 8px; color:var(--text-color); }
+table { width:100%; border-collapse:collapse; font-size:0.8125rem; }
+th { background:var(--th-bg); color:var(--text-color); text-align:left; padding:8px 10px; font-weight:600; }
+td { padding:7px 10px; border-bottom:1px solid var(--td-border); }
+tr:hover td { background:var(--tr-hover); }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media (max-width:720px) { .grid2 { grid-template-columns:1fr; } }
+ul,ol { padding-left:22px; }
+li { margin-bottom:6px; }
+.warn { background:var(--warn-bg); border-left:4px solid var(--warn-border); padding:12px 16px; border-radius:8px; font-size:0.8125rem; margin-top:12px; color:var(--text-color); }
+.foot { color:var(--note-color); font-size:0.75rem; text-align:center; margin-top:24px; line-height:2; }
+.toolbar { position:absolute; top:28px; right:30px; display:flex; gap:6px; }
+.toolbar button { background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); color:#fff; border-radius:6px; padding:4px 8px; cursor:pointer; font-size:0.875rem; transition: background 0.2s; }
+.toolbar button:hover { background:rgba(255,255,255,0.3); }
+@media (max-width:480px) { .toolbar { top:16px; right:16px; } header h1 { padding-right:0; margin-top:30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="toolbar">
+    <button onclick="changeFontSize(-1)" title="縮小字體">A-</button>
+    <button onclick="changeFontSize(1)" title="放大字體">A+</button>
+    <button onclick="toggleTheme()" title="切換深淺色主題">🌓</button>
+  </div>
+  <h1>✈️ {{stock_id}} {{stock_name}} — 投資分析報告</h1>
+  <div class="sub">資料來源: Yizai-TWSE-Lab · 生成日期 {{date}}</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">最新收盤價</div><div class="value {{price_color}}">{{price}}</div><div class="note">{{price_change}}</div></div>
+  <div class="kpi"><div class="label">單日成交量</div><div class="value">{{volume}}</div><div class="note">張</div></div>
+  <div class="kpi"><div class="label">月營收年增</div><div class="value {{revenue_color}}">{{revenue_yoy}}</div><div class="note">{{revenue_month}}</div></div>
+  <div class="kpi"><div class="label">三大法人合計</div><div class="value {{institutional_color}}">{{institutional_net}}</div><div class="note">張</div></div>
+  <div class="kpi"><div class="label">本益比 (P/E)</div><div class="value">{{pe_ratio}}</div><div class="note">P/B {{pb_ratio}}</div></div>
+  <div class="kpi"><div class="label">現金殖利率</div><div class="value">{{yield}}</div><div class="note">股利 {{dividend}} 元</div></div>
+</div>
+
+<div class="card">
+  <h2>總結摘要</h2>
+  <p>{{summary_paragraph}}</p>
+  <ul style="margin-top:8px;">
+    {{summary_bullets}}
+  </ul>
+</div>
+
+<div class="grid2">
+<div class="card">
+  <h2>三大法人買賣超</h2>
+  <table>
+    <tr><th>法人機構</th><th>買進(張)</th><th>賣出(張)</th><th>買賣超(張)</th></tr>
+    {{institutional_table_rows}}
+  </table>
+  <div class="warn">💡 {{institutional_insight}}</div>
+</div>
+
+<div class="card">
+  <h2>買前風險掃描</h2>
+  <table>
+    <tr><th>檢查項目</th><th>狀態</th><th>說明</th></tr>
+    <tr><td>注意股票</td><td>{{notice_status}}</td><td>{{notice_desc}}</td></tr>
+    <tr><td>處置股票</td><td>{{disposal_status}}</td><td>{{disposal_desc}}</td></tr>
+    <tr><td>信用交易</td><td>{{margin_status}}</td><td>{{margin_desc}}</td></tr>
+  </table>
+  <div class="warn">✅ {{risk_insight}}</div>
+</div>
+</div>
+
+<div class="foot">
+  本報告由 Yizai-TWSE-Lab (AI) 自動產生，僅供投資研究參考，不構成任何買賣建議。投資有風險，請自負盈虧。<br>
+  Made with ❤️ by 乙仔
+</div>
+</div>
+
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }
+
+  let currentFontSize = 16;
+  function changeFontSize(delta) {
+    currentFontSize += delta;
+    if (currentFontSize < 12) currentFontSize = 12;
+    if (currentFontSize > 24) currentFontSize = 24;
+    document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    localStorage.setItem('fontSize', currentFontSize);
+  }
+
+  window.onload = function() {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+    const savedSize = localStorage.getItem('fontSize');
+    if (savedSize) {
+      currentFontSize = parseInt(savedSize);
+      document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    }
+  }
+</script>
+</body>
+</html>

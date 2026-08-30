@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.twjackysu/twsemcpserver",
+  "description": "台灣股市投資研究助手 — 使用 TWSEMCPServer 的 160+ 個 MCP 工具，提供 TWSE/TPEx/TAIFEX 即時與歷史資料查詢、個股分析、法人籌碼、期貨選擇權等全方位投資研究。",
+  "repository": {
+    "url": "https://github.com/twjackysu/TWSEMCPServer"
+  },
+  "version_detail": {
+    "version": "latest"
+  },
+  "remotes": [
+    {
+      "transport_type": "streamable_http",
+      "url": "https://TW-Stock-MCP-Server.fastmcp.app/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registry_name": "pypi",
+      "name": "twstockmcpserver",
+      "version": "latest"
+    }
+  ]
+}

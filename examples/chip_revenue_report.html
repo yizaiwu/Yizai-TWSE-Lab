@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>籌碼強度 × 月營收動能 分析報告</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --container-bg: #fdfdfd;
+            --table-header: #0288D1;
+            --table-row: #ffffff;
+            --table-row-alt: #f1f8fc;
+            --border-color: #dddddd;
+            --btn-bg: #e0e0e0;
+            --btn-text: #333;
+            --card-bg: #ffffff;
+        }
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --container-bg: #1e1e1e;
+            --table-header: #01579B;
+            --table-row: #242424;
+            --table-row-alt: #2c2c2c;
+            --border-color: #444444;
+            --btn-bg: #444;
+            --btn-text: #eee;
+            --card-bg: #242424;
+        }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 20px auto; 
+            max-width: 800px;
+            padding: 0 15px;
+            line-height: 1.6; 
+            color: var(--text-color); 
+            background-color: var(--bg-color); 
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: var(--container-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            background: var(--container-bg);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        button {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+        button:hover {
+            opacity: 0.8;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: var(--table-header);
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) td {
+            background-color: var(--table-row-alt);
+        }
+        tr:nth-child(odd) td {
+            background-color: var(--table-row);
+        }
+        .section-title {
+            border-bottom: 3px solid var(--table-header);
+            padding-bottom: 8px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #888;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: var(--table-header);
+        }
+        ul li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button onclick="zoomIn()">字體放大 A+</button>
+        <button onclick="zoomOut()">字體縮小 A-</button>
+        <button onclick="toggleTheme()">切換主題 🌓</button>
+    </div>
+
+    <div class="container">
+        <h1 style="text-align: center;">🚀 籌碼強度 × 月營收動能 分析報告</h1>
+        
+        <h2 class="section-title">📊 技能原理說明</h2>
+        <p>本策略基於量化回測驗證，結合「法人籌碼認可」與「基本面成長」，並排除單純籌碼好但無基本面支撐的地雷股。</p>
+        <ul>
+            <li><strong>投信籌碼強度 (25分)</strong>：<code>20日投信淨買超 ÷ 20日成交量</code>。用「占比」取代絕對股數，消除大型股偏誤。</li>
+            <li><strong>投信累計買超量 (15分)</strong>：<code>10日累計買超 > 15張</code>。經回測驗證的有效硬門檻，代表投信實質鎖碼。</li>
+            <li><strong>月營收 YoY (20分)</strong>：<code>最新月營收年增率</code>。回測顯示 YoY > 20% 為最佳成長門檻。</li>
+            <li><strong>營收創 12 月新高 (25分)</strong>：<code>近 3 月均值是否創過去 12 個月最高</code>。確認基本面實質突破。</li>
+            <li><strong>外資動向 (15分)</strong>：反直覺因子。當投信買超時，若「外資賣超」反而是未來報酬最佳的組合（勝率 52%）；若外資也買超，代表共識已高，後續上漲空間受限。</li>
+        </ul>
+
+        <h2 class="section-title">📁 資料來源</h2>
+        <p>所有原始數據皆透過 <strong>FinMind API</strong> 即時取得，以確保資料準確性：</p>
+        <ul>
+            <li><code>taiwan_stock_institutional_investors</code>: 取得投信與外資每日買賣超數據，計算籌碼強度與外資動向。</li>
+            <li><code>taiwan_stock_daily</code>: 取得每日成交量，計算籌碼集中度與流動性 (300張門檻)。</li>
+            <li><code>taiwan_stock_month_revenue</code>: 取得歷史月營收，計算 YoY 與是否創新高。</li>
+        </ul>
+
+        <h2 class="section-title">🏆 綜合排行榜</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>排名</th>
+                    <th>代號</th>
+                    <th>總分</th>
+                    <th>籌碼強度</th>
+                    <th>累計量</th>
+                    <th>營收 YoY</th>
+                    <th>營收創高</th>
+                    <th>外資</th>
+                    <th>評級</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>1</td>
+                    <td><strong>2330 台積電</strong></td>
+                    <td><strong>45</strong></td>
+                    <td>0/25</td>
+                    <td>0/15</td>
+                    <td>20/20</td>
+                    <td>25/25</td>
+                    <td>0/15</td>
+                    <td>🟠 C (動能不足)</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><strong>2317 鴻海</strong></td>
+                    <td><strong>45</strong></td>
+                    <td>0/25</td>
+                    <td>0/15</td>
+                    <td>20/20</td>
+                    <td>25/25</td>
+                    <td>0/15</td>
+                    <td>🟠 C (動能不足)</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><strong>2303 聯電</strong></td>
+                    <td><strong>33</strong></td>
+                    <td>0/25</td>
+                    <td>0/15</td>
+                    <td>8/20</td>
+                    <td>25/25</td>
+                    <td>0/15</td>
+                    <td>🔴 D (缺乏動能)</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><strong>2634 漢翔</strong></td>
+                    <td><strong>8</strong></td>
+                    <td>0/25</td>
+                    <td>0/15</td>
+                    <td>8/20</td>
+                    <td>0/25</td>
+                    <td>0/15</td>
+                    <td>🔴 D (缺乏動能)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📝 個股詳細報告</h2>
+        
+        <div class="card">
+            <h3>🟠 2330 台積電 - C (動能不足) (總分: 45)</h3>
+            <p><strong>分析日期:</strong> 2026-08-29</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>評估因子</th>
+                        <th>得分</th>
+                        <th>原始數值</th>
+                        <th>說明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr>
+                    <td><strong>投信籌碼強度</strong></td>
+                    <td>0/25</td>
+                    <td>-0.48%</td>
+                    <td>投信賣超或無買超（20 日占比 -0.48%）</td>
+                </tr>
+                <tr>
+                    <td><strong>投信累計買超量</strong></td>
+                    <td>0/15</td>
+                    <td>-3,196 張（10 日）</td>
+                    <td>投信累計賣超</td>
+                </tr>
+                <tr>
+                    <td><strong>月營收 YoY</strong></td>
+                    <td>20/20</td>
+                    <td>+44.7%（2026-08）</td>
+                    <td>營收爆發成長（YoY +44.7%）</td>
+                </tr>
+                <tr>
+                    <td><strong>營收創 12 月新高</strong></td>
+                    <td>25/25</td>
+                    <td>是（100.0%）</td>
+                    <td>✅ 營收創 12 個月新高</td>
+                </tr>
+                <tr>
+                    <td><strong>外資動向</strong></td>
+                    <td>0/15</td>
+                    <td>外資 +10,273 張</td>
+                    <td>投信未買超，外資動向無參考意義</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h3>🟠 2317 鴻海 - C (動能不足) (總分: 45)</h3>
+            <p><strong>分析日期:</strong> 2026-08-29</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>評估因子</th>
+                        <th>得分</th>
+                        <th>原始數值</th>
+                        <th>說明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr>
+                    <td><strong>投信籌碼強度</strong></td>
+                    <td>0/25</td>
+                    <td>-1.02%</td>
+                    <td>投信賣超或無買超（20 日占比 -1.02%）</td>
+                </tr>
+                <tr>
+                    <td><strong>投信累計買超量</strong></td>
+                    <td>0/15</td>
+                    <td>-5,127 張（10 日）</td>
+                    <td>投信累計賣超</td>
+                </tr>
+                <tr>
+                    <td><strong>月營收 YoY</strong></td>
+                    <td>20/20</td>
+                    <td>+54.2%（2026-08）</td>
+                    <td>營收爆發成長（YoY +54.2%）</td>
+                </tr>
+                <tr>
+                    <td><strong>營收創 12 月新高</strong></td>
+                    <td>25/25</td>
+                    <td>是（100.0%）</td>
+                    <td>✅ 營收創 12 個月新高</td>
+                </tr>
+                <tr>
+                    <td><strong>外資動向</strong></td>
+                    <td>0/15</td>
+                    <td>外資 -40,427 張</td>
+                    <td>投信未買超，外資動向無參考意義</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h3>🔴 2303 聯電 - D (缺乏動能) (總分: 33)</h3>
+            <p><strong>分析日期:</strong> 2026-08-29</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>評估因子</th>
+                        <th>得分</th>
+                        <th>原始數值</th>
+                        <th>說明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr>
+                    <td><strong>投信籌碼強度</strong></td>
+                    <td>0/25</td>
+                    <td>-2.90%</td>
+                    <td>投信賣超或無買超（20 日占比 -2.90%）</td>
+                </tr>
+                <tr>
+                    <td><strong>投信累計買超量</strong></td>
+                    <td>0/15</td>
+                    <td>-63,759 張（10 日）</td>
+                    <td>投信累計賣超</td>
+                </tr>
+                <tr>
+                    <td><strong>月營收 YoY</strong></td>
+                    <td>8/20</td>
+                    <td>+19.0%（2026-08）</td>
+                    <td>營收穩定成長（YoY +19.0%）</td>
+                </tr>
+                <tr>
+                    <td><strong>營收創 12 月新高</strong></td>
+                    <td>25/25</td>
+                    <td>是（100.0%）</td>
+                    <td>✅ 營收創 12 個月新高</td>
+                </tr>
+                <tr>
+                    <td><strong>外資動向</strong></td>
+                    <td>0/15</td>
+                    <td>外資 +87,091 張</td>
+                    <td>投信未買超，外資動向無參考意義</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h3>🔴 2634 漢翔 - D (缺乏動能) (總分: 8)</h3>
+            <p><strong>分析日期:</strong> 2026-08-29</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>評估因子</th>
+                        <th>得分</th>
+                        <th>原始數值</th>
+                        <th>說明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                <tr>
+                    <td><strong>投信籌碼強度</strong></td>
+                    <td>0/25</td>
+                    <td>-0.17%</td>
+                    <td>投信賣超或無買超（20 日占比 -0.17%）</td>
+                </tr>
+                <tr>
+                    <td><strong>投信累計買超量</strong></td>
+                    <td>0/15</td>
+                    <td>-44 張（10 日）</td>
+                    <td>投信累計賣超</td>
+                </tr>
+                <tr>
+                    <td><strong>月營收 YoY</strong></td>
+                    <td>8/20</td>
+                    <td>+20.0%（2026-08）</td>
+                    <td>營收穩定成長（YoY +20.0%）</td>
+                </tr>
+                <tr>
+                    <td><strong>營收創 12 月新高</strong></td>
+                    <td>0/25</td>
+                    <td>否（86.6%）</td>
+                    <td>距新高 13.4%</td>
+                </tr>
+                <tr>
+                    <td><strong>外資動向</strong></td>
+                    <td>0/15</td>
+                    <td>外資 -9,185 張</td>
+                    <td>投信未買超，外資動向無參考意義</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            Made with ❤️ by 乙仔
+        </div>
+    </div>
+
+    <script>
+        let currentSize = 16;
+        function zoomIn() {
+            currentSize += 2;
+            document.body.style.fontSize = currentSize + 'px';
+        }
+        function zoomOut() {
+            currentSize = Math.max(10, currentSize - 2);
+            document.body.style.fontSize = currentSize + 'px';
+        }
+        function toggleTheme() {
+            const body = document.body;
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+            }
+        }
+    </script>
+</body>
+</html>

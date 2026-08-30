@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{STOCK_ID}} 分析報告</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --text-color: #333;
+            --section-bg: #fff;
+            --border-color: #bdc3c7;
+            --th-bg: #ecf0f1;
+            --tr-even-bg: #f9f9f9;
+            --blockquote-color: #7f8c8d;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a2e;
+            --text-color: #e1e1e6;
+            --section-bg: #16213e;
+            --border-color: #444;
+            --th-bg: #0f3460;
+            --tr-even-bg: #1a1a2e;
+            --blockquote-color: #a0a0a0;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 20px auto; 
+            max-width: 800px;
+            padding: 0 15px;
+            line-height: 1.6; 
+            color: var(--text-color); 
+            background-color: var(--bg-color); 
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .controls button {
+            padding: 8px 12px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background-color: var(--section-bg);
+            color: var(--text-color);
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .controls button:hover {
+            opacity: 0.8;
+        }
+
+        h1 { color: #3498db; border-bottom: 2px solid #3498db; padding-bottom: 10px; text-align: center; }
+        h2 { color: #2980b9; margin-top: 20px; }
+        h3 { color: #34495e; }
+        
+        [data-theme="dark"] h1 { color: #4da8da; border-bottom-color: #4da8da; }
+        [data-theme="dark"] h2 { color: #4da8da; }
+        [data-theme="dark"] h3 { color: #8bb1c9; }
+
+        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); background-color: var(--section-bg); }
+        th, td { border: 1px solid var(--border-color); padding: 12px; text-align: left; }
+        th { background-color: var(--th-bg); font-weight: bold; color: inherit; }
+        tr:nth-child(even) { background-color: var(--tr-even-bg); }
+        .report-section { margin-bottom: 40px; padding: 30px; background-color: var(--section-bg); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .fail { color: #e74c3c; font-weight: bold; }
+        .pass { color: #27ae60; font-weight: bold; }
+        .score { font-size: 1.3em; font-weight: bold; color: #d35400; }
+        
+        [data-theme="dark"] .fail { color: #ff6b6b; }
+        [data-theme="dark"] .pass { color: #2ecc71; }
+        [data-theme="dark"] .score { color: #e67e22; }
+
+        .rating { font-size: 1.2em; font-weight: bold; }
+        blockquote { border-left: 4px solid #3498db; margin: 0; padding-left: 15px; color: var(--blockquote-color); font-style: italic; }
+        .footer { text-align: center; padding: 20px; font-size: 0.9em; color: var(--blockquote-color); }
+        .developer-decl { text-align: center; margin-top: 20px; font-weight: bold; font-size: 1.1em; color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button onclick="changeFontSize(1)">A+</button>
+        <button onclick="changeFontSize(-1)">A-</button>
+        <button onclick="toggleTheme()">切換明暗主題</button>
+    </div>
+
+    <h1>{{STOCK_ID}} 投資分析報告</h1>
+    
+    <!-- Report Content Goes Here -->
+    {{REPORT_CONTENT}}
+
+    <div class="footer">
+        <p><em>免責聲明：本評分僅供投資研究參考，不構成投資建議。投資有風險，請審慎評估。</em></p>
+        <div class="developer-decl">Made with ❤️ by 乙仔</div>
+    </div>
+
+    <script>
+        // 字體大小控制
+        let currentFontSize = 16;
+        function changeFontSize(step) {
+            currentFontSize += step * 2;
+            if (currentFontSize < 12) currentFontSize = 12;
+            if (currentFontSize > 32) currentFontSize = 32;
+            document.body.style.fontSize = currentFontSize + 'px';
+        }
+
+        // 明暗主題控制
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.getAttribute('data-theme') === 'light') {
+                html.setAttribute('data-theme', 'dark');
+            } else {
+                html.setAttribute('data-theme', 'light');
+            }
+        }
+    </script>
+</body>
+</html>

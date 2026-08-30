@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2330 台積電 - 巴菲特價值投資指標分析</title>
+<style>
+:root {
+  --bg-color: #f4f6fa;
+  --text-color: #2c3e50;
+  --card-bg: #fff;
+  --card-shadow: 0 1px 4px rgba(0,0,0,.06);
+  --header-bg: linear-gradient(135deg,#1a2a4a,#2c5aa0);
+  --th-bg: #eef2f8;
+  --td-border: #eef0f4;
+  --tr-hover: #f8fafd;
+  --warn-bg: #fff7e6;
+  --warn-border: #f0a020;
+  --label-color: #7f8c8d;
+  --note-color: #95a5a6;
+  --up-color: #d64541;
+  --down-color: #26a65b;
+  --base-font-size: 16px;
+}
+body.dark-mode {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --card-shadow: 0 1px 4px rgba(0,0,0,.5);
+  --header-bg: linear-gradient(135deg,#0f192d,#1a365d);
+  --th-bg: #2a2a2a;
+  --td-border: #333;
+  --tr-hover: #252525;
+  --warn-bg: #332a10;
+  --warn-border: #d48806;
+  --label-color: #aaa;
+  --note-color: #888;
+  --up-color: #ff6b6b;
+  --down-color: #4cd137;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { font-size: var(--base-font-size); }
+body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 20px auto; 
+            max-width: 800px;
+            padding: 0 15px;
+            line-height: 1.6; 
+            color: var(--text-color); 
+            background-color: var(--bg-color); 
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+.wrap { max-width:980px; margin:0 auto; padding:24px 16px 60px; position:relative; }
+header { background:var(--header-bg); color:#fff; border-radius:14px; padding:28px 30px; margin-bottom:20px; position:relative; }
+header h1 { font-size:1.5rem; margin-bottom:6px; padding-right:120px; }
+header .sub { color:#cfe0ff; font-size:0.875rem; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:20px; }
+.kpi { background:var(--card-bg); border-radius:12px; padding:16px 18px; box-shadow:var(--card-shadow); transition: background 0.3s; }
+.kpi .label { font-size:0.75rem; color:var(--label-color); }
+.kpi .value { font-size:1.5rem; font-weight:700; margin-top:2px; }
+.kpi .note { font-size:0.6875rem; color:var(--note-color); }
+.pass { color:var(--down-color) !important; }
+.fail { color:var(--up-color) !important; }
+.card { background:var(--card-bg); border-radius:12px; padding:22px 24px; margin-bottom:18px; box-shadow:var(--card-shadow); transition: background 0.3s; }
+.card h2 { font-size:1.125rem; margin-bottom:14px; color:var(--text-color); border-left:4px solid #2c5aa0; padding-left:10px; }
+table { width:100%; border-collapse:collapse; font-size:0.8125rem; }
+th { background:var(--th-bg); color:var(--text-color); text-align:left; padding:8px 10px; font-weight:600; }
+td { padding:7px 10px; border-bottom:1px solid var(--td-border); }
+tr:hover td { background:var(--tr-hover); }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media (max-width:720px) { .grid2 { grid-template-columns:1fr; } }
+.warn { background:var(--warn-bg); border-left:4px solid var(--warn-border); padding:12px 16px; border-radius:8px; font-size:0.8125rem; margin-top:12px; color:var(--text-color); }
+.foot { color:var(--note-color); font-size:0.75rem; text-align:center; margin-top:24px; line-height:2; }
+.toolbar { position:absolute; top:28px; right:30px; display:flex; gap:6px; }
+.toolbar button { background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); color:#fff; border-radius:6px; padding:4px 8px; cursor:pointer; font-size:0.875rem; transition: background 0.2s; }
+.toolbar button:hover { background:rgba(255,255,255,0.3); }
+@media (max-width:480px) { .toolbar { top:16px; right:16px; } header h1 { padding-right:0; margin-top:30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="toolbar">
+    <button onclick="changeFontSize(-1)" title="縮小字體">A-</button>
+    <button onclick="changeFontSize(1)" title="放大字體">A+</button>
+    <button onclick="toggleTheme()" title="切換深淺色主題">🌓</button>
+  </div>
+  <h1>📈 2330 台積電 — 巴菲特價值投資指標分析</h1>
+  <div class="sub">資料來源: FinMind (finmindtrade.com) · 生成日期 2026-08-28</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">綜合評分</div><div class="value">6.0 / 6.0</div><div class="note">滿分 6 分</div></div>
+  <div class="kpi"><div class="label">評級</div><div class="value pass">A (優質價值股)</div><div class="note">A~D 級</div></div>
+</div>
+
+<div class="card">
+  <h2>指標評分結果</h2>
+  <table>
+    <tr><th>#</th><th>指標</th><th>得分</th><th>狀態</th><th>詳細說明</th></tr>
+    <tr><td>1</td><td>EPS 穩定成長</td><td>1.0 / 1.0</td><td class='pass'>✅</td><td>長期趨勢向上 (後半平均 46.5 > 前半 16.6)，衰退 2 年</td></tr>
+<tr><td>2</td><td>自由現金流 (FCF)</td><td>1.0 / 1.0</td><td class='pass'>✅</td><td>近 10 年 FCF 皆為正</td></tr>
+<tr><td>3</td><td>ROIC (資本回報率)</td><td>1.0 / 1.0</td><td class='pass'>✅</td><td>近 10 年 ROIC 皆 > 10%</td></tr>
+<tr><td>4</td><td>負債比</td><td>1.0 / 1.0</td><td class='pass'>✅</td><td>2026 年負債比 30.94% < 50%</td></tr>
+<tr><td>5</td><td>淨利率 (Net Margin)</td><td>1.0 / 1.0</td><td class='pass'>✅</td><td>平均淨利率 40.02% > 20%</td></tr>
+<tr><td>6</td><td>連續配息</td><td>1.0 / 1.0</td><td class='pass'>✅</td><td>近 10 年（2016~2025）每年皆有配息</td></tr>
+
+  </table>
+</div>
+
+<div class="grid2">
+<div class='card'><h2>EPS 穩定成長 年度數值</h2><table><tr><th>年度</th><th>數值</th></tr><tr><td>2017</td><td>13.24</td></tr><tr><td>2018</td><td>13.54</td></tr><tr><td>2019</td><td>13.32</td></tr><tr><td>2020</td><td>19.97</td></tr><tr><td>2021</td><td>23.02</td></tr><tr><td>2022</td><td>39.20</td></tr><tr><td>2023</td><td>32.34</td></tr><tr><td>2024</td><td>45.26</td></tr><tr><td>2025</td><td>66.26</td></tr><tr><td>2026</td><td>49.33</td></tr></table></div>
+<div class='card'><h2>自由現金流 (FCF) 年度數值</h2><table><tr><th>年度</th><th>數值</th></tr><tr><td>2017</td><td>465,968,620,000</td></tr><tr><td>2018</td><td>691,490,425,000</td></tr><tr><td>2019</td><td>461,331,570,000</td></tr><tr><td>2020</td><td>534,254,168,000</td></tr><tr><td>2021</td><td>403,550,771,000</td></tr><tr><td>2022</td><td>926,101,132,000</td></tr><tr><td>2023</td><td>543,131,460,000</td></tr><tr><td>2024</td><td>2,347,450,956,000</td></tr><tr><td>2025</td><td>2,840,953,976,000</td></tr><tr><td>2026</td><td>974,799,577,000</td></tr></table></div>
+<div class='card'><h2>ROIC (資本回報率) 年度數值</h2><table><tr><th>年度</th><th>數值</th></tr><tr><td>2017</td><td>34.45%</td></tr><tr><td>2018</td><td>30.82%</td></tr><tr><td>2019</td><td>28.30%</td></tr><tr><td>2020</td><td>42.12%</td></tr><tr><td>2021</td><td>52.77%</td></tr><tr><td>2022</td><td>61.42%</td></tr><tr><td>2023</td><td>38.99%</td></tr><tr><td>2024</td><td>49.49%</td></tr><tr><td>2025</td><td>59.53%</td></tr><tr><td>2026</td><td>34.72%</td></tr></table></div>
+<div class='card'><h2>負債比 年度數值</h2><table><tr><th>年度</th><th>數值</th></tr><tr><td>2017</td><td>23.55%</td></tr><tr><td>2018</td><td>19.74%</td></tr><tr><td>2019</td><td>28.38%</td></tr><tr><td>2020</td><td>32.97%</td></tr><tr><td>2021</td><td>41.73%</td></tr><tr><td>2022</td><td>40.37%</td></tr><tr><td>2023</td><td>37.04%</td></tr><tr><td>2024</td><td>35.39%</td></tr><tr><td>2025</td><td>31.16%</td></tr><tr><td>2026</td><td>30.94%</td></tr></table></div>
+<div class='card'><h2>淨利率 (Net Margin) 年度數值</h2><table><tr><th>年度</th><th>數值</th></tr><tr><td>2017</td><td>35.11%</td></tr><tr><td>2018</td><td>34.05%</td></tr><tr><td>2019</td><td>32.28%</td></tr><tr><td>2020</td><td>38.69%</td></tr><tr><td>2021</td><td>37.61%</td></tr><tr><td>2022</td><td>44.92%</td></tr><tr><td>2023</td><td>38.75%</td></tr><tr><td>2024</td><td>40.51%</td></tr><tr><td>2025</td><td>45.03%</td></tr><tr><td>2026</td><td>53.22%</td></tr></table></div>
+<div class='card'><h2>連續配息 年度數值</h2><table><tr><th>年度</th><th>數值</th></tr><tr><td>2016</td><td>6.00</td></tr><tr><td>2017</td><td>7.00</td></tr><tr><td>2018</td><td>8.00</td></tr><tr><td>2019</td><td>12.50</td></tr><tr><td>2020</td><td>10.00</td></tr><tr><td>2021</td><td>10.50</td></tr><tr><td>2022</td><td>11.00</td></tr><tr><td>2023</td><td>11.50</td></tr><tr><td>2024</td><td>15.00</td></tr><tr><td>2025</td><td>19.00</td></tr></table></div>
+
+</div>
+
+<div class="foot">
+  資料來源：FinMind (finmindtrade.com)；財報為累計值，以各年度最後一季為年度數值。<br>
+  本報告由 Yizai-TWSE-Lab (AI) 自動產生，僅供投資研究參考，不構成任何買賣建議。投資有風險，請自負盈虧。<br>
+  Made with ❤️ by 乙仔
+</div>
+</div>
+
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }
+  let currentFontSize = 16;
+  function changeFontSize(delta) {
+    currentFontSize += delta;
+    if (currentFontSize < 12) currentFontSize = 12;
+    if (currentFontSize > 24) currentFontSize = 24;
+    document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    localStorage.setItem('fontSize', currentFontSize);
+  }
+  window.onload = function() {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+    const savedSize = localStorage.getItem('fontSize');
+    if (savedSize) {
+      currentFontSize = parseInt(savedSize);
+      document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    }
+  }
+</script>
+</body>
+</html>
