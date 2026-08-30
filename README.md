@@ -39,11 +39,11 @@
 | 項目 | [FinLab AI](https://github.com/koreal6803/finlab-ai) | Yizai-TWSE-Lab |
 |------|----------|----------------|
 | 核心定位 | 量化策略回測框架 | 台股投資研究助手 |
-| 資料來源 | FinLab 平台 API（需 Token） | TWSEMCPServer（免費開源） |
-| 使用方式 | 需撰寫 Python 程式碼 | 自然語言對話，免寫程式 |
+| 資料來源 | FinLab 平台 API（需Token)(付費訂閱) | TWSEMCPServer（免費開源） |
+| 使用方式 | 自然語言對話，免寫程式 | 自然語言對話，免寫程式 |
 | 工具數量 | 6 個 MCP 工具 | **160+ 個 MCP 工具** |
 | 涵蓋範圍 | 台股和美股 | 台灣市場（TWSE + TPEx + TAIFEX） |
-| 安裝門檻 | 需安裝 uv + FinLab + API Token | 只需設定 MCP Server |
+| 安裝門檻 | 需安裝 uv + FinLab + API Token(付費訂閱) | 只需設定 MCP Server |
 
 ## 安裝
 
