@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🇹🇼 Yizai-TWSE-Lab
+# 乙仔台股研究室（Yizai-TWSE-Lab）📊🔬
 
-**讓 AI 幫你分析台股**
+**讓 AI 幫你分析台股🤖📈**
 
-Yizai-TWSE-Lab 是基於 [TWSEMCPServer](https://github.com/twjackysu/TWSEMCPServer) 的台灣股市 AI 投資研究助手技能包。
+乙仔台股研究室（Yizai-TWSE-Lab）是基於 [TWSEMCPServer](https://github.com/twjackysu/TWSEMCPServer) 的台灣股市 AI 投資研究助手技能包。
 透過 160+ 個 MCP 工具，AI 可以即時查詢台灣證交所（TWSE）、櫃買中心（TPEx）、期交所（TAIFEX）的公開資料，
 為你提供個股分析、市場趨勢、法人動向、財報體檢、風險掃描等全方位投資研究。
 
@@ -18,7 +18,7 @@ Yizai-TWSE-Lab 是基於 [TWSEMCPServer](https://github.com/twjackysu/TWSEMCPSer
 
 ## 📖 目錄
 
-- [什麼是 Yizai-TWSE-Lab？](#什麼是-yizai-twse-lab)
+- [什麼是乙仔台股研究室（Yizai-TWSE-Lab）？](#什麼是-yizai-twse-lab)
 - [安裝](#安裝)
 - [✨ 分析情境](#-分析情境)
 - [🧮 進階功能](#-進階功能)
@@ -28,7 +28,7 @@ Yizai-TWSE-Lab 是基於 [TWSEMCPServer](https://github.com/twjackysu/TWSEMCPSer
 - [💡 靈感來源](#-靈感來源)
 - [⚠️ 免責聲明](#️-免責聲明)
 
-## 什麼是 Yizai-TWSE-Lab？
+## 什麼是乙仔台股研究室（Yizai-TWSE-Lab）？
 
 這是一套 **AI 投資研究技能包**（Agent Skill），讓 AI 編碼助手（如 Claude Desktop、VSCode Copilot、Cursor、Gemini CLI）學會如何運用 TWSEMCPServer 的 160+ 個 MCP 工具，進行台灣股市的專業投資研究。
 
@@ -339,7 +339,7 @@ FinLab 官方 AI 產品（"Let AI discover your next alpha"），以 **Agent Ski
 
 **Made with ❤️ by 乙仔** · [𝕏 @Yizai_Wu](https://x.com/Yizai_Wu)
 
-Yizai-TWSE-Lab — 讓 AI 幫你分析台股 🇹🇼
+乙仔台股研究室（Yizai-TWSE-Lab）— 讓 AI 幫你分析台股 🇹🇼
 
 有任何問題或回饋，歡迎透過 X 私訊或追蹤我！
 
